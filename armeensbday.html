@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Armeen ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: var(--soft-pink);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Background Hearts */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--primary-pink);
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        /* Overlay to trigger music */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden; /* Hidden until button click */
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        .birthday-cake { font-size: 5rem; margin: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- This pops up first so the music can play -->
+    <div id="overlay">
+        <h1>For Armeen...</h1>
+        <p>I made something special for you.</p>
+        <button class="btn" onclick="startSurprise()">Open Your Gift 🎁</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bday-song" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- Note: You can replace the link above with any direct .mp3 link to a birthday song -->
+    </audio>
+
+    <div id="heart-container"></div>
+
+    <div class="main-content" id="main-page">
+        <div class="birthday-cake">🎂</div>
+        <h1>Happy Birthday, Armeen!</h1>
+        <p style="font-size: 1.5rem; color: #666;">You are the melody to my heart. ❤️</p>
+        <div style="margin-top: 30px; font-style: italic;">
+            "On this special day, I just want you to know how much you mean to me."
+        </div>
+    </div>
+
+    <script>
+        function startSurprise() {
+            // Hide overlay
+            document.getElementById('overlay').style.display = 'none';
+            // Show main content
+            document.getElementById('main-page').style.visibility = 'visible';
+            // Play song
+            const song = document.getElementById('bday-song');
+            song.play();
+            // Start hearts
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.getElementById('heart-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
